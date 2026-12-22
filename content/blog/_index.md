@@ -1,6 +1,6 @@
 +++
-title = "$ tatoru's shell"
-description = "/* A dev's log */"
+title = "Seb's log"
+description = "/* Random thoughts while making things */"
 sort_by = "date"
 paginate_by = 10
 template = "blog.html"
