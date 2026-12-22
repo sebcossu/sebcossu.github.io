@@ -13,6 +13,11 @@ A POSIX utility for painless blogging with Zola. This blog is written with it.
 [vbunny.sh](https://github.com/sebcossu/vbunny.sh) (2026)<br>
 A tiny POSIX bunny for batch video conversion with ffmpeg.
 
+## Web development
+
+[zola-twm](https://github.com/sebcossu/zola-twm) (2026)<br>
+A Zola theme inspired by [twm](https://gitlab.freedesktop.org/xorg/app/twm), X11's legendary window manager.
+
 ## Computer graphics
 
 [Dog3D](https://github.com/sebcossu/Dog3D) (2018)<br>
