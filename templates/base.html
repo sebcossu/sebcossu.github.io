@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- set here = current_url or (config.base_url ~ "/") %}
+  {%- set doc_title = config.title %}
+  {%- set doc_desc = config.description %}
+  {%- if page is defined %}
+    {%- set doc_title = page.title ~ " - " ~ config.title %}
+    {%- if page.description %}{% set doc_desc = page.description %}{% elif page.date %}{% set doc_desc = (page.summary or page.content) | striptags | trim | truncate(length=160) %}{% endif %}
+  {%- elif section is defined and section.path != "/" %}
+    {%- set doc_title = section.title ~ " - " ~ config.title %}
+    {%- if section.description %}{% set doc_desc = section.description %}{% endif %}
+  {%- elif term is defined %}
+    {%- set doc_title = term.name ~ " - " ~ config.title %}
+  {%- elif taxonomy is defined %}
+    {%- set doc_title = (taxonomy.name | capitalize) ~ " - " ~ config.title %}
+  {%- endif %}
+  <title>{{ doc_title }}</title>
+  <meta name="description" content="{{ doc_desc }}">
+  <meta name="author" content="{{ config.author }}">
+  {%- set style = config.extra.styles[config.extra.style] %}
+  <meta name="color-scheme" content="{{ style.color_scheme }}">
+  <meta name="theme-color" content="{{ style.theme_color }}">
+  {%- if style.dark_toggle is defined and style.dark_toggle %}
+  {%- set dark_default = style.dark_default is defined and style.dark_default %}
+  <script>try{if((localStorage.getItem("theme")||"{{ 'dark' if dark_default else 'light' }}")==="dark"){document.documentElement.dataset.theme="dark";document.querySelector('meta[name="theme-color"]').content="{{ style.theme_color_dark }}";}}catch(e){}</script>
+  {%- endif %}
+  <link rel="canonical" href="{{ here }}">
+  <meta property="og:site_name" content="{{ config.title }}">
+  <meta property="og:title" content="{{ doc_title }}">
+  <meta property="og:description" content="{{ doc_desc }}">
+  <meta property="og:url" content="{{ here }}">
+  <meta property="og:type" content="{{ 'article' if page is defined and page.date else 'website' }}">
+  <link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">
+  {%- if style.font is defined %}
+  <link rel="preload" href="{{ get_url(path=style.font) }}" as="font" type="font/{{ style.font | split(pat='.') | last }}" crossorigin>
+  {%- endif %}
+  <link rel="stylesheet" href="{{ get_url(path='css/styles/' ~ config.extra.style ~ '.css', cachebust=true) }}">
+  {%- set blog = get_section(path="blog/_index.md") %}
+  <link rel="alternate" type="application/atom+xml" title="{{ blog.title }}" href="{{ get_url(path='blog/atom.xml') }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="menubar">
+    <nav class="wrap" aria-label="Main">
+      <ul>
+        {%- for item in config.extra.menu %}
+        {%- if item.url is defined %}
+        {%- set item_url = item.url %}
+        {%- set current = false %}
+        {%- else %}
+        {%- set item_url = get_url(path=item.path, trailing_slash=true) %}
+        {%- set current = (here == item_url) if item.path == "/" else (item_url in here) %}
+        {%- if item.path == "/blog/" and taxonomy is defined %}{% set current = true %}{% endif %}
+        {%- endif %}
+        <li><a href="{{ item_url }}" accesskey="{{ item.name[item.hk] | lower }}"{% if current %} aria-current="page"{% endif %}>{{ item.name[:item.hk] }}<span class="hk">{{ item.name[item.hk] }}</span>{{ item.name[item.hk + 1:] }}</a></li>
+        {%- endfor %}
+      </ul>
+      {%- if style.dark_toggle is defined and style.dark_toggle %}
+      <label class="theme"><input type="checkbox" id="theme-dark" autocomplete="off"{% if style.dark_default is defined and style.dark_default %} checked{% endif %}> Dark</label>
+      <script>
+        (function () {
+          var box = document.getElementById("theme-dark"), root = document.documentElement;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          box.checked = root.dataset.theme === "dark";
+          box.addEventListener("change", function () {
+            if (box.checked) { root.dataset.theme = "dark"; } else { delete root.dataset.theme; }
+            meta.content = box.checked ? "{{ style.theme_color_dark }}" : "{{ style.theme_color }}";
+            try { localStorage.setItem("theme", box.checked ? "dark" : "light"); } catch (e) {}
+          });
+        })();
+      </script>
+      {%- endif %}
+      <a class="rss" href="{{ get_url(path='blog/atom.xml') }}">RSS</a>
+    </nav>
+  </header>
+
+  <div class="wrap screen">
+    <main id="main">
+      {% block content %}{% endblock content %}
+    </main>
+    {% block sidebar %}{% include "sidebar.html" %}{% endblock sidebar %}
+  </div>
+
+  <footer class="statusbar">
+    <div class="wrap">
+      <p>&copy; {{ now() | date(format="%Y") }} {{ config.author }} &middot; <a href="{{ config.extra.github }}" rel="me">GitHub</a> &middot; <a href="{{ config.extra.linkedin }}" rel="me">LinkedIn</a> &middot; <a href="{{ get_url(path='blog/atom.xml') }}">RSS</a></p>
+      <p>Made with <a href="https://www.getzola.org/">Zola</a>. No cookies, no trackers. <span class="motto">live(free) or die();</span></p>
+    </div>
+  </footer>
+</body>
+</html>

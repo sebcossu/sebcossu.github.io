@@ -1,0 +1,25 @@
+<aside class="sidebar" aria-label="Sidebar">
+  <section class="win" aria-labelledby="side-recent">
+    <div class="win-in">
+      <h2 id="side-recent">Recent posts</h2>
+      <ul>
+        {%- set blog = get_section(path="blog/_index.md") %}
+        {%- for post in blog.pages[:7] %}
+        <li><a href="{{ post.permalink }}">{{ post.title }}</a></li>
+        {%- endfor %}
+      </ul>
+      <p><a href="{{ blog.permalink }}">All posts...</a></p>
+    </div>
+  </section>
+
+  <section class="win" aria-labelledby="side-blog">
+    <div class="win-in">
+      <h2 id="side-blog">Blog</h2>
+      <ul>
+        <li><a href="{{ get_url(path='/categories/', trailing_slash=true) }}">Categories</a></li>
+        <li><a href="{{ get_url(path='/tags/', trailing_slash=true) }}">Tags</a></li>
+        <li><a href="{{ get_url(path='blog/atom.xml') }}">RSS feed</a></li>
+      </ul>
+    </div>
+  </section>
+</aside>

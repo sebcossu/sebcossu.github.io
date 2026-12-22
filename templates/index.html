@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="titlebar">About</h1>
+<p class="info" data-file="about"><span>{{ section.word_count }} words</span><span>{{ section.reading_time }} min read</span></p>
+<div class="prose about" data-title="About">
+{{ section.content | safe }}
+</div>
+{% endblock content %}

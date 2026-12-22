@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="titlebar">{{ "Category" if taxonomy.name == "categories" else "Tag" }}: {{ term.name }}</h1>
+<div class="prose">
+  <ul>
+    {%- for post in term.pages %}
+    <li>{{ post.date | date(format="%Y-%m-%d") }} | <a href="{{ post.permalink }}">{{ post.title }}</a></li>
+    {%- endfor %}
+  </ul>
+</div>
+{% endblock content %}
+
+{% block sidebar %}{% include "blog-sidebar.html" %}{% endblock sidebar %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="titlebar">{{ section.title }} <small>{{ section.description }}</small></h1>
+<p class="info" data-file="blog"><span>{{ paginator.total_pages }} post{{ "" if paginator.total_pages == 1 else "s" }}</span><span>page {{ paginator.current_index }} of {{ paginator.number_pagers }}</span></p>
+<div class="entries">
+  {%- for post in paginator.pages %}
+  <article class="entry">
+    <h2><a href="{{ post.permalink }}">{{ post.title }}</a></h2>
+    {%- if post.description %}
+    <p>{{ post.description }}</p>
+    {%- endif %}
+    <dl>
+      <dt>Date</dt>
+      <dd><time datetime="{{ post.date | date(format='%Y-%m-%d') }}">{{ post.date | date(format="%Y-%m-%d") }}</time></dd>
+      <dt>Author</dt>
+      <dd>{{ post.extra?.author or config.extra.author }}</dd>
+      {%- set cats = post.taxonomies?.categories or [] %}
+      {%- set tags = post.taxonomies?.tags or [] %}
+      {%- if cats or tags %}
+      <dt>Tags</dt>
+      <dd>{% for cat in cats %}<a href="{{ get_taxonomy_url(kind='categories', term=cat) }}">{{ cat }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% if cats and tags %} | {% endif %}{% for tag in tags %}<a href="{{ get_taxonomy_url(kind='tags', term=tag) }}">{{ tag }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+      {%- endif %}
+      <dt>Reading time</dt>
+      <dd>{{ post.reading_time }} min</dd>
+    </dl>
+    <p><a class="btn" href="{{ post.permalink }}">Read more<span class="visually-hidden">: {{ post.title }}</span></a></p>
+  </article>
+  {%- endfor %}
+</div>
+
+{%- if paginator.number_pagers > 1 %}
+<nav class="pager" aria-label="Pages">
+  {%- if paginator.previous %}<a class="btn" rel="prev" href="{{ paginator.previous }}">Newer</a>{% else %}<span></span>{% endif %}
+  <span>{{ paginator.current_index }}/{{ paginator.number_pagers }}</span>
+  {%- if paginator.next %}<a class="btn" rel="next" href="{{ paginator.next }}">Older</a>{% else %}<span></span>{% endif %}
+</nav>
+{%- endif %}
+{% endblock content %}
+
+{% block sidebar %}{% include "blog-sidebar.html" %}{% endblock sidebar %}

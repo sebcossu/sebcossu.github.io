@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="titlebar">Error</h1>
+<div class="prose">
+  <p>Bad command or file name.</p>
+  <p><a href="{{ get_url(path='/') }}">Abort</a>, <a href="">Retry</a>, <a href="{{ get_url(path='/blog/', trailing_slash=true) }}">Fail</a>?</p>
+</div>
+{% endblock content %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="titlebar">{{ page.title }}</h1>
+<p class="info" data-file="{{ page.slug }}"><span>{{ page.word_count }} words</span><span>{{ page.reading_time }} min read</span></p>
+<div class="prose" data-title="{{ page.title }}">
+  {{ page.content | safe }}
+</div>
+{% endblock content %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="titlebar">{{ page.title }}</h1>
+<p class="meta">
+  <time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format="%Y-%m-%d") }}</time>
+  <span>{{ page.extra?.author or config.extra.author }}</span>
+  <span>{{ page.reading_time }} min read</span>
+</p>
+<div class="prose" data-title="{{ page.title }}">
+  {{ page.content | safe }}
+  {%- set cats = page.taxonomies?.categories or [] %}
+  {%- set tags = page.taxonomies?.tags or [] %}
+  {%- if cats or tags %}
+  <p class="filed">
+    {%- if cats %}Category: {% for cat in cats %}<a href="{{ get_taxonomy_url(kind='categories', term=cat) }}">{{ cat }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}
+    {%- if cats and tags %}<br>{% endif %}
+    {%- if tags %}Tags: {% for tag in tags %}<a href="{{ get_taxonomy_url(kind='tags', term=tag) }}">{{ tag }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}
+  </p>
+  {%- endif %}
+</div>
+{% endblock content %}
+
+{% block sidebar %}{% include "blog-sidebar.html" %}{% endblock sidebar %}

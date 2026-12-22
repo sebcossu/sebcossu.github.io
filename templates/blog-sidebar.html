@@ -1,0 +1,28 @@
+<aside class="sidebar" aria-label="Sidebar">
+  <section class="win" id="search-box" aria-labelledby="side-search" hidden>
+    <div class="win-in">
+      <h2 id="side-search">Search</h2>
+      <form role="search">
+        <input id="search" type="search" autocomplete="off" aria-labelledby="side-search" aria-controls="search-results" data-index="{{ get_url(path='search_index.en.json') }}">
+      </form>
+      <p id="search-status" role="status"></p>
+      <ul id="search-results"></ul>
+    </div>
+  </section>
+  <script src="{{ get_url(path='js/search.js', cachebust=true) }}" defer></script>
+  {%- for kind in ["categories", "tags"] %}
+  {%- set tax = get_taxonomy(kind=kind, required=false) %}
+  {%- if tax %}
+  <section class="win" aria-labelledby="side-{{ kind }}">
+    <div class="win-in">
+      <h2 id="side-{{ kind }}">{{ kind | capitalize }}</h2>
+      <ul>
+        {%- for term in tax.items %}
+        <li><a href="{{ term.permalink }}">{{ term.name }}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+  {%- endif %}
+  {%- endfor %}
+</aside>

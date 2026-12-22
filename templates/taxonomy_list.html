@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="titlebar">{{ taxonomy.name | capitalize }}</h1>
+<div class="prose">
+  <ul>
+    {%- for term in terms %}
+    <li><a href="{{ term.permalink }}">{{ term.name }}</a> ({{ term.pages | length }})</li>
+    {%- endfor %}
+  </ul>
+</div>
+{% endblock content %}
+
+{% block sidebar %}{% include "blog-sidebar.html" %}{% endblock sidebar %}
